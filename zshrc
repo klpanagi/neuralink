@@ -43,12 +43,6 @@ setopt hist_reduce_blanks
 setopt hist_save_no_dups
 setopt share_history
 
-DISABLE_AUTO_UPDATE="true"
-DISABLE_AUTO_TITLE="true"
-ENABLE_CORRECTION="true"
-COMPLETION_WAITING_DOTS="true"
-HIST_STAMPS="mm/dd/yyyy"
-
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 if [[ ! -d "$ZINIT_HOME" ]]; then
   mkdir -p "$(dirname $ZINIT_HOME)"
@@ -77,12 +71,12 @@ zinit snippet OMZP::ssh-agent
 # vi-mode: explicit cursor shape (lighter than OMZ vi-mode snippet)
 function zle-keymap-select() {
   case $KEYMAP in
-    vicmd)      echo -ne '\e[2 q' ;;  # block cursor
-    viins|main) echo -ne '\e[6 q' ;;  # beam cursor
+    vicmd)      printf '\e[2 q' ;;  # block cursor
+    viins|main) printf '\e[6 q' ;;  # beam cursor
   esac
 }
 zle -N zle-keymap-select
-function zle-line-init() { echo -ne '\e[6 q' }
+function zle-line-init() { printf '\e[6 q' }
 zle -N zle-line-init
 zinit snippet OMZP::pip
 command -v docker >/dev/null 2>&1 && zinit snippet OMZP::docker
@@ -100,7 +94,15 @@ zmodload zsh/terminfo
 zmodload zsh/zpty
 
 fpath+=~/.zfunc
-autoload -Uz compinit && compinit
+autoload -Uz compinit
+# Rebuild the completion dump at most once per day; otherwise use the fast -C path.
+_zcd=${ZDOTDIR:-$HOME}/.zcompdump
+if [[ ! -f $_zcd || -n $_zcd(#qN.mh+24) ]]; then
+  compinit                       # no dump yet, or stale (>24h): rebuild
+else
+  compinit -C                    # fresh dump: fast, skip security scan
+fi
+unset _zcd
 zinit cdreplay -q
 
 zstyle ':completion:*' menu no
@@ -252,12 +254,7 @@ command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
   esac
 }
 
-# bun completions
-[ -s "/home/klpanagi/.bun/_bun" ] && source "/home/klpanagi/.bun/_bun"
-
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# Hermes Agent command
-case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
