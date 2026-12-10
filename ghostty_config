@@ -1,10 +1,9 @@
 # -----------------------------------------------------------------------------
-# GHOSTTY PROFESSIONAL CONFIG (v1.4.0, adaptive light/dark)
+# GHOSTTY PROFESSIONAL CONFIG (v1.3.1, opaque)
 # -----------------------------------------------------------------------------
 
 # --- Appearance ---
-# Adaptive: follows OS light/dark. Both match the tmux Catppuccin theme.
-theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+theme = Rose Pine
 
 font-family = "JetBrains Mono"
 font-size = 11
@@ -12,17 +11,14 @@ font-feature = -calt
 adjust-cell-height = 15%
 
 # --- Window Styling ---
-background-opacity = 0.96
-background-blur = true
+background-opacity = 1
 window-padding-x = 12
 window-padding-y = 12
 window-padding-balance = true
 window-padding-color = extend
 window-decoration = true
-confirm-close-surface = true
+confirm-close-surface = false
 split-divider-color = #6e6a86
-selection-background = #403d52
-selection-foreground = #e0def4
 
 # --- Cursor ---
 cursor-style = block
@@ -32,24 +28,17 @@ cursor-click-to-move = true
 
 # --- Behavior ---
 shell-integration = detect
-# Cursor shaping is owned by zsh (zle-keymap-select) to avoid a double-cursor fight.
-shell-integration-features = no-cursor,sudo,title,path
 clipboard-read = allow
 clipboard-write = allow
 copy-on-select = clipboard
 mouse-hide-while-typing = true
 
 freetype-load-flags = no-hinting
-minimum-contrast = 1.2
-unfocused-split-opacity = 0.85
+minimum-contrast = 1.1
+unfocused-split-opacity = 1
 window-save-state = always
 scrollback-limit = 100000
 gtk-tabs-location = bottom
-
-# --- Quake-style dropdown (global) ---
-quick-terminal-position = top
-quick-terminal-autohide = true
-keybind = global:alt+`=toggle_quick_terminal
 
 keybind = ctrl+shift+v=paste_from_clipboard
 
